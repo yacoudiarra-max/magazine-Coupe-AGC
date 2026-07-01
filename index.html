@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupe AGC 2026 — Magazine feuilletable</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#11203a;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .topbar{text-align:center;padding:11px 12px;font-size:14px;letter-spacing:.03em;background:#0D2C4F;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .topbar b{color:#E0A93B}
+  .stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 110px);padding:16px}
+  .book{height:100%;aspect-ratio:525 / 742;max-width:100%}
+  #flipbook{width:100%;height:100%;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;padding:13px;background:#0D2C4F}
+  .controls button{background:#15406E;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:7px;padding:9px 18px;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+  .controls button:hover{background:#E07A00;border-color:#E07A00}
+  .controls .pg{min-width:96px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+  .hint{position:fixed;bottom:64px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+  <div class="topbar"><b>Coupe AGC 2026</b> &mdash; Magazine officiel &middot; version feuilletable</div>
+  <div class="stage"><div class="book"><div id="flipbook"></div></div></div>
+  <div class="hint">Cliquez/glissez les coins, ou utilisez &larr; &rarr; au clavier</div>
+  <div class="controls">
+    <button id="prev">&lsaquo; Précédent</button>
+    <span class="pg" id="pg">1</span>
+    <button id="next">Suivant &rsaquo;</button>
+  </div>
+  <script src="vendor/page-flip.browser.js"></script>
+  <script>
+    var PAGES = ["pages/page-001.jpg","pages/page-002.jpg","pages/page-003.jpg","pages/page-004.jpg","pages/page-005.jpg","pages/page-006.jpg","pages/page-007.jpg","pages/page-008.jpg","pages/page-009.jpg","pages/page-010.jpg","pages/page-011.jpg","pages/page-012.jpg","pages/page-013.jpg","pages/page-014.jpg","pages/page-015.jpg","pages/page-016.jpg","pages/page-017.jpg","pages/page-018.jpg","pages/page-019.jpg","pages/page-020.jpg","pages/page-021.jpg","pages/page-022.jpg","pages/page-023.jpg","pages/page-024.jpg","pages/page-025.jpg","pages/page-026.jpg","pages/page-027.jpg","pages/page-028.jpg","pages/page-029.jpg","pages/page-030.jpg","pages/page-031.jpg","pages/page-032.jpg","pages/page-033.jpg","pages/page-034.jpg","pages/page-035.jpg","pages/page-036.jpg"];
+    var total = PAGES.length;
+    var pf = new St.PageFlip(document.getElementById('flipbook'), {
+      width: 525, height: 742, size: 'stretch',
+      minWidth: 280, maxWidth: 1400, minHeight: 396, maxHeight: 1980,
+      drawShadow: true, flippingTime: 650, showCover: true,
+      maxShadowOpacity: 0.5, mobileScrollSupport: false, useMouseEvents: true
+    });
+    pf.loadFromImages(PAGES);
+    var pgEl = document.getElementById('pg');
+    function setPg(i){ pgEl.textContent = (i + 1) + ' / ' + total; }
+    pf.on('flip', function(e){ setPg(e.data); });
+    setPg(0);
+    document.getElementById('prev').onclick = function(){ pf.flipPrev(); };
+    document.getElementById('next').onclick = function(){ pf.flipNext(); };
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft') pf.flipPrev();
+      if(e.key === 'ArrowRight') pf.flipNext();
+    });
+  </script>
+</body>
+</html>
